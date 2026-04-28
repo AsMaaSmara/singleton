@@ -1,0 +1,203 @@
+:root {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #1d2939;
+  background:
+    radial-gradient(circle at top left, #d8f3dc 0%, transparent 35%),
+    linear-gradient(180deg, #f8fffb 0%, #eef7f1 100%);
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+.app-shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  color: #3f6b57;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+}
+
+.count-box {
+  min-width: 140px;
+  padding: 18px;
+  border-radius: 20px;
+  background: #1f6f50;
+  color: #ffffff;
+  text-align: center;
+  box-shadow: 0 18px 40px rgba(31, 111, 80, 0.22);
+}
+
+.count-number {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.count-label {
+  font-size: 0.95rem;
+}
+
+.grid-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card {
+  padding: 24px;
+  border: 1px solid rgba(31, 111, 80, 0.14);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(8px);
+}
+
+.card h2 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.notification-form {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.notification-form input {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1px solid #c9d9d0;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.notification-form button,
+.danger-button,
+.secondary-button {
+  padding: 12px 16px;
+  border-radius: 14px;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.notification-form button {
+  background: #1f6f50;
+  color: #ffffff;
+}
+
+.danger-button {
+  background: #b42318;
+  color: #ffffff;
+}
+
+.secondary-button {
+  background: #e8f2ed;
+  color: #1f6f50;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.notification-list {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+  display: grid;
+  gap: 12px;
+}
+
+.notification-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #f5fbf7;
+}
+
+.empty-state {
+  margin-top: 18px;
+  padding: 20px;
+  border-radius: 16px;
+  text-align: center;
+  background: #f5fbf7;
+  color: #486658;
+}
+
+.explanation-card {
+  grid-column: 1 / -1;
+}
+
+code {
+  padding: 2px 6px;
+  border-radius: 8px;
+  background: #eef7f1;
+}
+
+@media (max-width: 760px) {
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .count-box {
+    width: 100%;
+  }
+
+  .grid-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .explanation-card {
+    grid-column: auto;
+  }
+
+  .notification-form,
+  .notification-list li {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
